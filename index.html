@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RPV Asesoria Integral: asesoria impositiva, laboral y financiera para emprendedores y PyMEs en toda Argentina.">
+    <title>RPV | Asesoría Integral </title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --rpv-blue: #0033AD;
+            --rpv-blue-deep: #001A57;
+            --rpv-yellow: #FFD700;
+            --rpv-cyan: #40E0D0;
+            --rpv-black: #000000;
+            --rpv-white: #ffffff;
+            --rpv-gray-bg: #f5f5f7;
+            --rpv-gray-text: #86868b;
+            --bezier-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+            --transition-apple: all 0.35s var(--bezier-apple);
+        }
+
+        /* RESET TOTAL - PROHIBIDAS LAS DIAGONALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-style: normal !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--rpv-white);
+            color: var(--rpv-black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            text-rendering: optimizeLegibility;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a, button {
+            transition: var(--transition-apple);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--rpv-yellow);
+            outline-offset: 2px;
+            border-radius: 8px;
+        }
+
+        /* =========================================
+           1. INTRO PREMIUM & TARJETA 3D
+           ========================================= */
+        #intro-premium {
+            position: fixed;
+            inset: 0;
+            background: var(--rpv-black);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            animation: screenLiftUp 1s var(--bezier-apple) forwards 3.5s;
+        }
+
+        /* Tarjeta 3D CSS */
+        .card-3d-wrap {
+            position: relative;
+            width: 280px;
+            height: 160px;
+            transform-style: preserve-3d;
+            animation: cardRotate 2.5s var(--bezier-apple) forwards;
+        }
+
+        .card-3d-face {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #111 0%, #000 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+        }
+
+        .card-3d-face h2 {
+            color: var(--rpv-white);
+            font-size: 0.6rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-3d-face h1 {
+            color: var(--rpv-white);
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+        }
+
+        .card-3d-face h1 span { color: var(--rpv-yellow); }
+
+        /* Animaciones Intro */
+        @keyframes cardRotate {
+            0% { transform: rotateY(0deg) scale(0.5); opacity: 0; }
+            30% { transform: rotateY(180deg) scale(1.1); opacity: 1; }
+            100% { transform: rotateY(360deg) scale(1); opacity: 1; }
+        }
+
+        @keyframes screenLiftUp {
+            to { transform: translateY(-100%); }
+        }
+
+        /* =========================================
+           2. HERO & TARJETAS FLOTANTES
+           ========================================= */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--rpv-white);
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 50;
+            text-align: center;
+            max-width: 1100px;
+        }
+
+        .floating-cards-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .f-card {
+            position: absolute;
+            border-radius: 30px;
+            pointer-events: auto;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .f-card-white {
+            width: 300px;
+            height: 180px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            top: 20%;
+            left: 10%;
+            animation: floatY 6s ease-in-out infinite;
+        }
+
+        .f-card-blue {
+            width: 340px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--rpv-blue), var(--rpv-blue-deep));
+            color: white;
+            padding: 2.5rem;
+            bottom: 15%;
+            right: 12%;
+            animation: floatYReverse 7s ease-in-out infinite;
+        }
+
+        .f-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 45px 85px rgba(0,0,0,0.12);
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes floatYReverse {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(30px); }
+        }
+
+        /* Adaptación Móvil Tarjetas DETRÁS */
+        @media (max-width: 768px) {
+            .floating-cards-layer {
+                z-index: 5;
+                opacity: 0.5;
+            }
+            .f-card-white { left: -5%; top: 15%; width: 220px; }
+            .f-card-blue { right: -5%; bottom: 15%; width: 240px; }
+            .hero-title h1 { font-size: 3.5rem !important; }
+        }
+
+        /* =========================================
+           3. WHATSAPP MESSENGER BOX
+           ========================================= */
+        .messenger-box {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-top: 3rem;
+            display: flex;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 100px;
+            padding: 0.6rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            transition: var(--transition-apple);
+        }
+
+        .messenger-box:focus-within {
+            border-color: var(--rpv-black);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+
+        .messenger-input {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--rpv-black);
+        }
+
+        .messenger-input::placeholder {
+            color: #6b7280;
+        }
+
+        .messenger-btn {
+            background: var(--rpv-black);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .messenger-btn:hover {
+            background: var(--rpv-yellow);
+            color: var(--rpv-black);
+        }
+
+        /* =========================================
+           4. TIPOGRAFÍA & DETALLES
+           ========================================= */
+        .text-huge {
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+        }
+
+        .section-header {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 40px;
+            padding: 4rem;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.03);
+            transition: var(--transition-apple);
+        }
+
+        .service-card:hover {
+            border-color: var(--rpv-yellow);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.08);
+        }
+
+        .nav-blur {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        @media (max-width: 640px) {
+            .messenger-box {
+                border-radius: 28px;
+                padding: 0.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .messenger-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-premium">
+        <div class="card-3d-wrap">
+            <div class="card-3d-face">
+                <h2>Asesoría Integral</h2>
+                <h1>RPV<span>.</span></h1>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-[1000] nav-blur border-b border-black/5 px-6 md:px-12 py-6 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter">RPV<span class="text-[var(--rpv-yellow)]">.</span></div>
+        
+        <div class="hidden lg:flex space-x-12 text-[9px] font-bold tracking-[0.5em] uppercase opacity-70">
+            <a href="#servicios" class="hover:opacity-100 transition">Estrategia</a>
+            <a href="#nosotros" class="hover:opacity-100 transition">Nuestro Equipo</a>
+            <a href="#contacto" class="hover:opacity-100 transition">Hablemos</a>
+        </div>
+
+        <a href="#contacto" class="bg-black text-white px-8 py-3 rounded-full text-[10px] font-bold tracking-[0.2em] hover:bg-[var(--rpv-yellow)] hover:text-black transition-all">
+            EMPEZAR
+        </a>
+    </nav>
+
+    <header class="hero-section">
+        <div class="floating-cards-layer">
+            <div class="f-card f-card-white">
+                <div>
+                    <span class="text-[10px] font-bold tracking-widest text-gray-300 uppercase">Área Laboral</span>
+                    <h3 class="text-xl font-bold mt-2">Liquidación <br>de Sueldos</h3>
+                </div>
+                <div class="h-1 w-12 bg-black/10 rounded"></div>
+            </div>
+
+            <div class="f-card f-card-blue">
+                <h3 class="text-3xl font-black tracking-tighter leading-none">Gestión <br>Fiscal Elite</h3>
+                <div class="pt-6 border-t border-white/10">
+                    <p class="text-[10px] font-bold uppercase tracking-widest opacity-50">Monotributo & Responsables</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-title px-4">
+            <h1 class="text-huge mb-10">
+                Tu éxito, <br>
+                <span class="font-light text-[var(--rpv-yellow)]">nuestro balance.</span>
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+                Asesoría impositiva y laboral de alta gama. <span class="text-black font-semibold">Córdoba</span> para todo el país bajo modalidad <span class="text-black font-semibold">100% Digital</span>.
+            </p>
+        </div>
+    </header>
+
+    <section id="servicios" class="py-32 md:py-56 bg-[var(--rpv-gray-bg)]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-32 max-w-3xl">
+                <span class="text-[var(--rpv-yellow)] font-black text-[11px] tracking-[0.6em] uppercase block mb-8">Nuestra Visión</span>
+                <h2 class="section-header mb-10">Organizamos tu contabilidad para que vos te enfoques en crecer.</h2>
+                <p class="text-2xl text-gray-600 font-light leading-snug">
+                    Desde Córdoba, brindamos una asesoría integral enfocada en tres pilares: <span class="text-black font-bold">Finanzas, Impuestos y Gestión Laboral.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card">
+                    <span class="text-4xl font-thin text-gray-200 block mb-10">01</span>
+                    <h4 class="text-xl font-bold mb-6">Impuestos</h4>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Altas, bajas y recategorizaciones. Gestión experta en Régimen General y Simplificado (Monotributo).
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="text-4xl font-thin text-gray-200 block mb-10">02</span>
+                    <h4 class="text-xl font-bold mb-6">Laboral</h4>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Liquidación de sueldos profesional y acompañamiento en la gestión diaria de tu personal.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="text-4xl font-thin text-gray-200 block mb-10">03</span>
+                    <h4 class="text-xl font-bold mb-6">Finanzas</h4>
+                    <p class="text-gray-500 font-light leading-relaxed">
+                        Consultoría estratégica para emprendimientos y PyMEs que buscan optimizar su carga impositiva.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-32 md:py-56 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div class="relative">
+                <div class="absolute -top-20 -left-20 w-64 h-64 bg-[var(--rpv-blue)] rounded-full blur-[120px] opacity-10"></div>
+                <h3 class="text-4xl md:text-6xl font-black tracking-tighter leading-none mb-10">
+                    Equipo Profesional <br>de Contadores.
+                </h3>
+            </div>
+            <div class="space-y-12">
+                <p class="text-3xl font-light text-black leading-tight">
+                    "Somos apasionados por la organización y la claridad financiera. Nuestro objetivo es que logres <span class="font-bold">libertad financiera</span> delegando tu carga administrativa en expertos."
+                </p>
+                <div class="flex items-center gap-6">
+                    <div class="h-px w-20 bg-black"></div>
+                    <span class="text-[10px] font-black uppercase tracking-[0.4em]">RPV ASESORÍA CÓRDOBA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-32 md:py-64 bg-black text-white relative">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-[var(--rpv-yellow)] font-bold tracking-[0.5em] text-[10px] uppercase mb-10 block">Conecta con nosotros</span>
+            <h2 class="text-5xl md:text-8xl font-black tracking-tighter mb-16">Hablemos hoy.</h2>
+            
+            <p class="text-gray-300 text-lg mb-12 font-light">Escribí tu consulta y te responderemos por WhatsApp al instante.</p>
+
+            <div class="flex justify-center">
+                <form id="wa-form" class="messenger-box" autocomplete="off">
+                    <input type="text" id="wa-message" class="messenger-input" placeholder="¿En qué podemos ayudarte?" aria-label="Mensaje para WhatsApp">
+                    <button type="submit" class="messenger-btn">Enviar</button>
+                </form>
+            </div>
+
+            <div class="mt-32 grid grid-cols-1 md:grid-cols-3 gap-16 text-center opacity-70">
+                <div>
+                    <h5 class="text-[10px] font-bold tracking-widest uppercase mb-4">Email</h5>
+                    <p class="text-sm">rpvasesoriaintegral@gmail.com</p>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold tracking-widest uppercase mb-4">Atención</h5>
+                    <p class="text-sm">Online / Toda Argentina</p>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-bold tracking-widest uppercase mb-4">Instagram</h5>
+                    <p class="text-sm">@asesoria.rpv</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-yellow-500 to-transparent opacity-20"></div>
+    </section>
+
+    <footer class="py-20 px-6 bg-black text-white/20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10 text-[10px] font-bold uppercase tracking-[0.6em]">
+            <p>© 2026 RPV ASESORÍA INTEGRAL</p>
+            <p>ELITE FINANCIAL SERVICES</p>
+            <p>CÓRDOBA, AR</p>
+        </div>
+    </footer>
+
+    <script>
+        function sendToWA() {
+            const input = document.getElementById('wa-message');
+            const message = input.value.trim();
+            const phoneNumber = "543573443466"; // Número principal
+            if (message === "") {
+                alert("Por favor, escribe un mensaje.");
+                input.focus();
+                return;
+            }
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Bloqueo de scroll durante intro
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+            document.body.style.overflow = 'auto';
+        }, 4000);
+
+        const waForm = document.getElementById('wa-form');
+        waForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            sendToWA();
+        });
+    </script>
+
+</body>
+</html>
+
+
+
